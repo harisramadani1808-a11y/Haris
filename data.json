@@ -1,0 +1,67 @@
+{
+ "users": {
+  "VoidXACC": "$2b$10$sH3ygFppavKRV4245fmEVuUbhmi0jJOuFPgjQ/Ev45aC6jdUKHyK6"
+ },
+ "accounts": [
+  {
+   "id": "cfceb240",
+   "name": "OnlyHariszz4",
+   "host": "forzasmp.usga.me",
+   "port": "25565",
+   "version": "",
+   "pw": "/login Dirty223",
+   "cmds": [
+    {
+     "cmd": "|/afk",
+     "delay": 2
+    }
+   ],
+   "shard": {
+    "on": true,
+    "target": "VoidNEXT",
+    "amount": 1,
+    "cmd": "/shardspay VoidNEXT 500"
+   }
+  },
+  {
+   "id": "6922fcdb",
+   "name": "VoidXAfx",
+   "host": "forzasmp.usga.me",
+   "port": "25565",
+   "version": "",
+   "pw": "blackvoid",
+   "cmds": [
+    {
+     "cmd": "/afk",
+     "delay": 2
+    }
+   ],
+   "shard": {
+    "on": true,
+    "target": "VoidNEXT",
+    "amount": 1,
+    "cmd": "/shardpay VoidNEXT 500"
+   }
+  },
+  {
+   "id": "aa7afe89",
+   "name": "OnlyRiszz",
+   "host": "forzasmp.usga.me",
+   "port": "25565",
+   "version": "",
+   "pw": "Dirty223",
+   "cmds": [
+    {
+     "cmd": "/afk",
+     "delay": 2
+    }
+   ],
+   "shard": {
+    "on": true,
+    "target": "VoidNEXT",
+    "amount": 1,
+    "cmd": "/shardpay VoidNEXT 500"
+   }
+  }
+ ]
+}

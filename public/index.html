@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORZA Control</title>
+<style>
+:root{--g:#c084fc;--g2:#9333ea;--bg:#09050f;--c:rgba(30,17,54,.75);--l:#432776;--r:#fb7185;--ok:#86efac}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#f3eaff;font:15px system-ui,sans-serif;min-height:100vh;padding:0 14px 92px;
+background:radial-gradient(800px 480px at 90% -5%,rgba(168,85,247,.32),transparent 60%),radial-gradient(600px 460px at -10% 45%,rgba(109,40,217,.28),transparent 60%),var(--bg);background-attachment:fixed}
+.mono{letter-spacing:3px;font-size:11px;text-transform:uppercase;color:var(--g)}
+.hide{display:none!important}
+input,select,textarea,button{font:inherit;color:inherit;border-radius:14px;outline:none}
+input,select,textarea{width:100%;background:rgba(9,5,20,.8);border:1px solid var(--l);padding:13px;margin:5px 0;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(192,132,252,.22)}
+::placeholder{color:#7f68a8}
+button{border:0;cursor:pointer;font-weight:700;padding:12px 16px;background:linear-gradient(135deg,#7c3aed,#c084fc);color:#fff;box-shadow:0 4px 18px rgba(124,58,237,.45);touch-action:manipulation}
+button:active{transform:scale(.96)}
+button.ghost{background:rgba(147,51,234,.12);border:1px solid var(--l);box-shadow:none;color:var(--g)}
+button.red{background:rgba(159,18,57,.25);border:1px solid #7f1d3d;color:#fda4af;box-shadow:none}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.card{background:var(--c);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--l);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 8px 30px rgba(76,29,149,.3)}
+small,.dim{color:#a894c9}
+.on{color:var(--g)}.off{color:var(--r)}
+
+/* LOGIN */
+#auth{max-width:420px;margin:0 auto;padding-top:34px}
+#auth .box{border:1.5px solid var(--g);border-radius:28px;padding:22px;background:rgba(18,9,36,.8);box-shadow:0 0 50px rgba(168,85,247,.3)}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;font-weight:900;color:#fff;background:linear-gradient(135deg,#6d28d9,#c084fc);box-shadow:0 0 26px rgba(192,132,252,.6)}
+.secure{margin-left:auto;color:var(--g);font-size:12px;letter-spacing:2px;font-weight:700}
+.hero{font-size:44px;line-height:.95;font-weight:900;letter-spacing:-1px;margin:8px 0 12px}
+.hero span{background:linear-gradient(90deg,#e9d5ff,#c084fc,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs2{display:flex;gap:6px;margin:18px 0 6px}
+.tabs2 button{flex:1;background:transparent;border:1px solid var(--l);box-shadow:none;color:#a894c9}
+.tabs2 button.act{background:linear-gradient(135deg,#7c3aed,#c084fc);color:#fff;border-color:transparent}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:9px;padding:7px 11px;font-size:12px}
+#go{width:100%;margin-top:12px;padding:15px;font-size:15px;letter-spacing:1px}
+#msg{display:block;margin-top:8px;min-height:18px}
+.ready{display:flex;justify-content:space-between;border:1px solid var(--l);border-radius:14px;padding:12px;margin:14px 0 0;font-size:13px}
+
+/* APP */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 0 10px;background:linear-gradient(var(--bg) 70%,transparent)}
+.crumb{flex:1;font-size:14px;color:#a894c9}.crumb b{color:#fff}
+.live{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:2px;color:#a894c9}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.35}}
+h1{font-size:34px;line-height:1;margin:6px 0 4px;font-weight:900;letter-spacing:-1px}
+.tab{display:none}.tab.on{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.ac{background:var(--c);border:1px solid var(--l);border-radius:20px;padding:14px;cursor:pointer;transition:.15s}
+.ac.sel{border-color:var(--g);box-shadow:0 0 22px rgba(192,132,252,.4)}
+.num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#5b21b6,#a855f7);margin-bottom:10px}
+.pill{display:inline-block;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:1px;border:1px solid}
+.p-on{color:var(--ok);border-color:#166534;background:rgba(22,101,52,.25)}
+.p-mid{color:#fcd34d;border-color:#854d0e;background:rgba(133,77,14,.25)}
+.p-off{color:var(--r);border-color:#7f1d3d;background:rgba(127,29,61,.25)}
+.nm{font-weight:800;font-size:16px;margin-top:10px;word-break:break-all}
+.ac hr{border:0;border-top:1px solid var(--l);margin:10px 0}
+.st{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#a894c9;margin-bottom:10px}.st b{color:#fff}
+.ac .row button{padding:9px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:9px 15px;border-radius:99px;border:1px solid var(--l);background:rgba(9,5,20,.8);box-shadow:none;color:#a894c9}
+.chip.lit{background:linear-gradient(135deg,#7c3aed,#c084fc);color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(192,132,252,.6)}
+.chip:disabled{opacity:1}
+.ac.add{display:flex;flex-direction:column;justify-content:center;border-style:dashed}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:270px;margin:12px auto 0}
+.pad button{width:100%;padding:18px 0;user-select:none;-webkit-user-select:none}
+.hb{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:10px}
+.hb button{padding:12px 0;background:rgba(9,5,20,.8);border:1px solid var(--l);box-shadow:none}
+.hb button.sel{background:linear-gradient(135deg,#a855f7,#e879f9);box-shadow:0 0 14px rgba(232,121,249,.7)}
+#log{height:310px;overflow:auto;font:12px monospace;white-space:pre-wrap;background:rgba(5,3,12,.9);border:1px solid var(--l);border-radius:14px;padding:10px;color:#e9d5ff}
+.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--l)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(9,5,20,.94);backdrop-filter:blur(12px);border-top:1px solid var(--l)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;box-shadow:none;border-radius:14px;padding:8px 2px;font-size:11px;color:#a894c9;font-weight:600}
+nav button i{font-style:normal;font-size:18px}
+nav button.on{color:#fff;background:linear-gradient(180deg,rgba(168,85,247,.08),rgba(168,85,247,.32));box-shadow:inset 0 0 0 1px var(--g)}
+</style></head><body>
+
+<!-- LOGIN -->
+<div id="auth" class="hide"><div class="box">
+  <div class="brand"><div class="logo">F</div><div><b style="letter-spacing:4px;font-size:18px">FORZA</b><br><span class="mono" style="color:#a894c9">Control System</span></div><span class="secure">● SECURE</span></div>
+  <div class="mono">Minecraft Automation / 01</div>
+  <div class="hero">CONTROL<br><span>YOUR WORLD.</span></div>
+  <div class="dim">One command center. Total control.</div>
+  <div class="ready"><span>● BACKEND AUTHENTICATION</span><b class="on">READY</b></div>
+  <div class="tabs2"><button id="tl" class="act" onclick="setMode('login')">LOGIN</button><button id="tr" onclick="setMode('register')">REGISTER</button></div>
+  <div class="mono" style="margin-top:12px;color:#a894c9">Username</div>
+  <input id="u" placeholder="Username" autocapitalize="off" autocomplete="username">
+  <div class="mono" style="margin-top:6px;color:#a894c9">Password</div>
+  <div class="pw"><input id="p" type="password" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key=='Enter')submit()"><button class="ghost" type="button" onclick="const p=$('#p');p.type=p.type=='password'?'text':'password'">SHOW</button></div>
+  <button id="go" onclick="submit()">LOGIN</button>
+  <small id="msg" class="off"></small>
+</div></div>
+
+<!-- APP -->
+<div id="app" class="hide">
+  <div class="top">
+    <div class="crumb">Workspace / <b id="bc">Overview</b></div>
+    <div class="live"><i></i>LIVE</div>
+    <button class="ghost" style="padding:9px 12px" onclick="logout()">LOG OUT</button>
+  </div>
+
+  <div id="overview" class="tab on">
+    <div class="mono">Minecraft Automation</div>
+    <h1>Control Center</h1>
+    <div class="dim">Kelola semua bot dari satu tempat.</div>
+    <div class="row" style="margin-top:14px"><button onclick="sock.emit('start',{id:'all'})">▶ START ALL</button><button class="red" onclick="sock.emit('stop',{id:'all'})">■ STOP ALL</button></div>
+    <div class="grid" id="cards"></div>
+    <div id="addf" class="card hide"><b>+ Tambah Akun (offline)</b>
+      <input id="an" placeholder="Username Minecraft">
+      <input id="ah" placeholder="Host server" value="forzasmp.usga.me">
+      <input id="apw" type="password" placeholder="Password server (kalau ada, buat /login)">
+      <div class="row"><input id="ap" placeholder="Port" value="25565"><input id="av" placeholder="Versi (kosong=auto)"></div>
+      <button style="width:100%;margin-top:6px" onclick="addAcc()">Tambah</button></div>
+  </div>
+
+  <div id="control" class="tab">
+    <div class="mono">Akun aktif</div><h1 id="who" style="font-size:24px">-</h1>
+    <div class="card"><b>Gerak</b> <small>(tahan tombolnya)</small>
+      <div class="pad">
+        <button data-k="sneak">Jongkok</button><button data-k="forward">▲</button><button data-k="jump">Lompat</button>
+        <button data-k="left">◄</button><button data-k="sprint">Lari</button><button data-k="right">►</button>
+        <span></span><button data-k="back">▼</button><span></span>
+      </div></div>
+    <div class="card"><b>Kamera & Pukul</b>
+      <div class="pad">
+        <span></span><button onclick="look(0,-.2)">⬆</button><span></span>
+        <button onclick="look(.3,0)">⬅</button><button onclick="sock.emit('hit',{id:sel})">👊</button><button onclick="look(-.3,0)">➡</button>
+        <span></span><button onclick="look(0,.2)">⬇</button><span></span>
+      </div></div>
+    <div class="card"><b>Hotbar</b><div class="hb" id="hb"></div></div>
+  </div>
+
+  <div id="auto" class="tab">
+    <div class="card"><b>Terapkan ke akun</b><br><small>Akun utama (isi form di bawah diambil dari sini):</small>
+      <select id="sel" onchange="pick()"></select>
+      <small>Nyalain nama akun lain biar setelan (auto command &amp; shard pay) ikut kesimpan ke mereka juga:</small>
+      <div id="chips" class="chips"></div>
+      <small>Password server tetap personal: cuma kesimpan ke akun utama.</small></div>
+    <div class="card"><b>Password server</b> <small id="pws"></small>
+      <input id="spw" type="password" placeholder="Kosong = jangan ubah">
+      <small>Bot otomatis kirim /login (dan /register kalau diminta server).</small></div>
+    <div class="card"><b>Auto command setelah connect</b><br><small>Satu baris: detik|command (contoh: 3|/server survival)</small>
+      <textarea id="cmds" rows="6" placeholder="3|/server survival&#10;5|/home afk"></textarea></div>
+    <div class="card"><b>Shard Pay tiap 1 jam</b>
+      <label class="row" style="margin:6px 0"><span>Aktif</span><input type="checkbox" id="son" style="width:22px;height:22px;flex:0"></label>
+      <input id="st" placeholder="Nama target">
+      <input id="sa" type="number" placeholder="Jumlah">
+      <input id="sc" placeholder="Template command">
+      <small>Pakai {target} dan {amount}. Sesuaikan sama command server.</small></div>
+    <button style="width:100%" onclick="saveAuto()">💾 Simpan</button> <small id="sv"></small>
+  </div>
+
+  <div id="inv" class="tab"><div class="mono">Akun aktif</div><h1 id="who2" style="font-size:24px">-</h1><div class="card" id="invl">Pilih akun yang online</div></div>
+
+  <div id="console" class="tab">
+    <div id="log"></div>
+    <div class="row" style="margin-top:8px"><input id="ct" placeholder="Chat atau /command" onkeydown="if(event.key=='Enter')send()"><button style="flex:0;white-space:nowrap" onclick="send()">Kirim</button></div>
+  </div>
+
+  <nav>
+    <button class="on" data-t="overview"><i>▦</i>Overview</button>
+    <button data-t="control"><i>✥</i>Kontrol</button>
+    <button data-t="auto"><i>⚙</i>Auto</button>
+    <button data-t="inv"><i>▤</i>Inventory</button>
+    <button data-t="console"><i>⌘</i>Console</button>
+  </nav>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let S = [], sel = "", sock, idsKey = "", mode = "login"; const picked = new Set();
+async function api(p, m = "GET", b) {
+  const r = await fetch("/api/" + p, { method: m, headers: { "Content-Type": "application/json" }, body: b && JSON.stringify(b) });
+  return r.json();
+}
+async function init() {
+  const me = await api("me");
+  if (me.user) return enter();
+  $("#auth").classList.remove("hide");
+  $("#tr").classList.toggle("hide", !me.canRegister);
+  if (me.canRegister) setMode("register");
+}
+function setMode(m) {
+  mode = m; $("#tl").classList.toggle("act", m == "login"); $("#tr").classList.toggle("act", m == "register");
+  $("#go").textContent = m.toUpperCase(); $("#msg").textContent = "";
+}
+async function submit() {
+  $("#go").textContent = "TUNGGU..."; $("#go").disabled = true;
+  const r = await api(mode, "POST", { u: $("#u").value, p: $("#p").value });
+  if (r.ok) return location.reload();
+  $("#msg").textContent = r.error || "Gagal"; setMode(mode); $("#go").disabled = false;
+}
+async function logout() { await api("logout", "POST"); location.reload(); }
+
+function enter() {
+  $("#app").classList.remove("hide");
+  sock = io();
+  sock.on("state", s => { S = s; render(); });
+  sock.on("log", d => { if (d.id === sel) addLog(d.line); });
+  document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id == b.dataset.t));
+    document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x == b));
+    $("#bc").textContent = b.textContent; scrollTo(0, 0);
+  });
+  document.querySelectorAll("[data-k]").forEach(b => {
+    const f = on => e => { e.preventDefault(); sock.emit("ctl", { id: sel, key: b.dataset.k, on }); };
+    b.onpointerdown = f(true); b.onpointerup = b.onpointercancel = b.onpointerleave = f(false);
+    b.oncontextmenu = e => e.preventDefault();
+  });
+  $("#hb").innerHTML = [...Array(9)].map((_, i) => `<button onclick="sock.emit('slot',{id:sel,n:${i}})">${i + 1}</button>`).join("");
+}
+function choose(id) { sel = id; $("#sel").value = id; pick(); render(); }
+function render() {
+  const k = S.map(a => a.id).join();
+  if (k !== idsKey) {
+    idsKey = k;
+    $("#sel").innerHTML = S.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join("");
+    if (!S.find(a => a.id === sel)) sel = S[0]?.id || "";
+    $("#sel").value = sel; pick();
+  }
+  $("#cards").innerHTML = S.map((a, i) => `<div class="ac ${a.id === sel ? "sel" : ""}" onclick="choose('${a.id}')">
+    <div class="num">${i + 1}</div>
+    <span class="pill ${a.online ? "p-on" : a.run ? "p-mid" : "p-off"}">● ${a.online ? "ONLINE" : a.run ? "CONNECTING" : "OFFLINE"}</span>
+    <div class="nm">${esc(a.name)}</div><small>Account ${String(i + 1).padStart(2, "0")}</small>
+    <hr><div class="st"><span>Ping <b>${a.ping ?? "-"} ms</b></span><span>Health <b>${a.health ?? "-"}/20</b></span></div>
+    <div class="row"><button onclick="event.stopPropagation();sock.emit('start',{id:'${a.id}'})">▶</button>
+    <button class="red" onclick="event.stopPropagation();sock.emit('stop',{id:'${a.id}'})">■</button>
+    <button class="red" onclick="event.stopPropagation();delAcc('${a.id}')">🗑</button></div></div>`).join("")
+    + `<div class="ac add" onclick="$('#addf').classList.toggle('hide')"><div class="num">+</div><div class="nm">Tambah Akun</div><small>Akun Minecraft offline</small></div>`;
+  picked.forEach(i => { if (!S.find(a => a.id === i)) picked.delete(i); });
+  $("#chips").innerHTML = S.map(a => { const main = a.id === sel, lit = main || picked.has(a.id);
+    return `<button class="chip ${lit ? "lit" : ""}" ${main ? "disabled" : `onclick="togglePick('${a.id}')"`}>${esc(a.name)}${main ? " ★" : ""}</button>`; }).join("");
+  const a = S.find(x => x.id === sel);
+  $("#who").textContent = $("#who2").textContent = a ? a.name : "-";
+  $("#invl").innerHTML = a?.inv?.length ? a.inv.map(i => `<div class="item"><span>${esc(i.n)}</span><span>x${i.c} <small>slot ${i.s}</small></span></div>`).join("") : "Kosong / akun belum online";
+  document.querySelectorAll("#hb button").forEach((b, i) => b.classList.toggle("sel", a?.slot === i));
+}
+function pick() {
+  sel = $("#sel").value;
+  const a = S.find(x => x.id === sel); if (!a) return;
+  $("#cmds").value = (a.cmds || []).map(c => c.delay + "|" + c.cmd).join("\n");
+  const s = a.shard || {};
+  $("#son").checked = !!s.on; $("#st").value = s.target || ""; $("#sa").value = s.amount || 1; $("#sc").value = s.cmd || "/shards pay {target} {amount}";
+  $("#spw").value = ""; $("#pws").textContent = a.pw ? "(sudah diisi)" : "(belum diisi)";
+  $("#log").textContent = ""; sock.emit("logs", { id: sel }, l => (l || []).forEach(addLog));
+}
+function addLog(t) { const l = $("#log"), n = l.scrollTop + l.clientHeight >= l.scrollHeight - 30; l.append(t + "\n"); if (n) l.scrollTop = l.scrollHeight; }
+function send() { const t = $("#ct").value; if (t) sock.emit("chat", { id: sel, text: t }); $("#ct").value = ""; }
+function look(y, p) { sock.emit("look", { id: sel, y, p }); }
+async function addAcc() {
+  const r = await api("acc", "POST", { name: $("#an").value, host: $("#ah").value, port: $("#ap").value, version: $("#av").value, pw: $("#apw").value });
+  if (r.error) return alert(r.error);
+  $("#an").value = ""; $("#addf").classList.add("hide");
+}
+async function delAcc(id) { if (confirm("Hapus akun ini?")) await api("acc/" + id, "DELETE"); }
+function togglePick(id) { picked.has(id) ? picked.delete(id) : picked.add(id); render(); }
+async function saveAuto() {
+  const cmds = $("#cmds").value.split("\n").filter(l => l.trim()).map(l => { const i = l.indexOf("|"); return i > 0 && !isNaN(l.slice(0, i)) ? { delay: +l.slice(0, i), cmd: l.slice(i + 1) } : { delay: 2, cmd: l }; });
+  const shard = { on: $("#son").checked, target: $("#st").value, amount: $("#sa").value, cmd: $("#sc").value };
+  const pw = $("#spw").value;
+  const targets = [sel, ...[...picked].filter(i => i !== sel)];
+  for (const id of targets) await api("acc/" + id, "PUT", { ...(id === sel && pw ? { pw } : {}), cmds, shard });
+  $("#sv").textContent = "Tersimpan ke " + targets.length + " akun ✓";
+}
+const sc = document.createElement("script"); sc.src = "/socket.io/socket.io.js"; sc.onload = init; document.body.append(sc);
+</script></body></html>
